@@ -5,12 +5,8 @@ with fault markers, and energy use per mode, to support mode-switch tuning and f
 
 **Status:** Week 1 (problem framing, learning, setup)
 
-## Team
-| Name | Role | Owns |
-|---|---|---|
-| TODO | Data / Simulation | Mission simulator, fault injection, ROS bags, data dictionary |
-| TODO | Analysis | Mode segmentation, fault detection, energy metrics |
-| TODO | Viz / UX | Three.js 3D view, Plotly panels, linked slider, usability tests |
+## Author
+Ram Prajeet: solo project (data, analysis, visualization, evaluation)
 
 ## Quick start
 ```bash
