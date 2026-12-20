@@ -1,8 +1,8 @@
-# Team Working Agreement
+# Work Plan (solo)
 
-- **Weekly meeting:** TODO day/time (30 min: what's done, what's next, blockers)
-- **Notes:** a dated entry in `docs/meeting_notes.md` after each meeting
-- **Git:** commit at least weekly; one branch per feature; merge via pull request
-- **Tasks:** GitHub Issues, one per task, assigned to an owner
-- **Deadlines:** each week's checklist done by Sunday night
-- **If blocked for more than a day:** say so in the group chat
+- **Weekly time budget:** TODO hours for this project
+- **Fixed work slots:** TODO (e.g. Tue + Thu evenings, Sat morning)
+- **Weekly review:** Sunday, 20 min: tick off the week's checklist, plan next week, commit
+- **Progress log:** a dated entry in `docs/progress_log.md` each week
+- **Git:** commit at the end of every work session
+- **If stuck more than a day:** note it in the log and move to another task
