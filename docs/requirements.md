@@ -47,6 +47,23 @@ that quickly. This dashboard replays the mission with linked 3D and time-series 
 | Battery voltage, current | 10 Hz | V, A |
 | Mode flag | on change | ground / water / air |
 
+## 5a. Scope (solo project)
+This project is done by one person in parallel with a second project, so the guidance's
+2–3 person scope is reduced. Core items are committed; stretch items are done only if time allows
+and are otherwise listed as future work in the report.
+
+| | Core (committed) | Stretch (if time allows) | Future work |
+|---|---|---|---|
+| Simulation | 1 mission profile (ground → water → air → ground), 4 injected faults, fixed seed, saved as ROS 2 bag + Parquet | 3 missions with different fault patterns | Physics-accurate vehicle dynamics |
+| Analysis | Mode segments from mode flag, rule-based fault detection vs ground truth (precision/recall), energy per mode, transition durations | Mode inferred from altitude/speed (k-means) compared to flag | Learned fault classifiers |
+| Dashboard | 3D path coloured by mode (Three.js), stacked sensor charts with fault markers, mode strip, energy bars, one linked time slider | GPS error band on path, bag replay mode | Mission-to-mission comparison (US8) |
+| Evaluation | 5 users + SUS, smooth scrubbing on a 30-min / 50 Hz mission | Performance at 200 Hz | Tests with real vehicle logs |
+
+User stories US1–US5 are core; US6–US7 are stretch; US8 is future work.
+
+**Scheduling:** this project runs at a lighter pace while the AIS project (shorter, real data)
+gets most effort in the first weeks; effort shifts here once the AIS viewer is working.
+
 ## 6. Non-functional requirements
 - **Performance:** 30-min mission at 50 Hz (~90k rows per sensor) scrubs smoothly.
 - **Accessibility:** Okabe–Ito colours for the 3 modes; faults use distinct shapes, not just colour.
@@ -66,4 +83,5 @@ realistic sensor noise. No classified or sensitive operational data is used.
 - [ ] Final mission profile (segments, distances, speeds) → `simulation_spec.md`
 - [ ] Which faults to inject, and how many missions to simulate?
 - [ ] Dash + embedded Three.js, or a pure JS front end?
-- [ ] Who are our 5 usability-test users?
+- [ ] Who are the 5 usability-test users? TODO (classmates briefed on the engineer/technician roles)
+- [x] Team: solo project. All roles (simulation, analysis, viz, evaluation) done by one person.
