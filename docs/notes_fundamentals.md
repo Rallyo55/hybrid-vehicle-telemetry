@@ -144,9 +144,8 @@ It is a local Cartesian coordinate system. ROS uses the same convention for worl
 5. [ROS REP-103 – Standard Units and Coordinate Conventions](https://www.ros.org/reps/rep-0103.html)
 6. [Plotly Python Documentation](https://plotly.com/python/)
 7. [Three.js Documentation](https://threejs.org/docs/)
-8. TODO: the IMU explainer article/video I used
-9. TODO: the ENU coordinates explainer I used
-10. [pymap3d documentation](https://github.com/geospace-code/pymap3d)
+8. [Wikipedia – Inertial measurement unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit)
+9. [Wikipedia – Local tangent plane coordinates (ENU)](https://en.wikipedia.org/wiki/Local_tangent_plane_coordinates)10. [pymap3d documentation](https://github.com/geospace-code/pymap3d)
 11. [rosbags documentation](https://ternaris.gitlab.io/rosbags/)
 
 ---
