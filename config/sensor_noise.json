@@ -1,0 +1,24 @@
+{
+  "source": "EuRoC MAV imu0/sensor.yaml (ADIS16448); GPS: consumer GNSS assumption",
+  "imu": {
+    "rate_hz": 50,
+    "gyro_noise_density": 0.00016968,
+    "gyro_random_walk": 1.9393e-05,
+    "accel_noise_density": 0.002,
+    "accel_random_walk": 0.003,
+    "gyro_sigma_per_sample": 0.0011998187863173338,
+    "accel_sigma_per_sample": 0.01414213562373095
+  },
+  "gps": {
+    "rate_hz": 5,
+    "sigma_horizontal_m": 2.5,
+    "sigma_vertical_m": 5.0
+  },
+  "reference_point": {
+    "lat": 16.49,
+    "lon": 80.5,
+    "alt": 0.0
+  },
+  "gravity": 9.81,
+  "seed": 42
+}

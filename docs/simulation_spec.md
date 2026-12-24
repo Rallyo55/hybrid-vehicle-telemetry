@@ -10,12 +10,13 @@
 
 Transitions: TODO (e.g. ground→water 10 s slowdown; water→air 15 s climb)
 
-## Sensor noise (calibrate from EuRoC / KITTI on Days 5–6)
-| Sensor | Noise std | Bias | Source |
+## Sensor noise (from notebooks/01_sensor_noise.ipynb, saved in config/sensor_noise.json)
+| Sensor | Noise (per sample) | Bias model | Source |
 |---|---|---|---|
-| Accelerometer | TODO | TODO | EuRoC |
-| Gyroscope | TODO | TODO | EuRoC |
-| GPS horizontal | TODO m | — | KITTI |
+| Accelerometer (50 Hz) | 0.0141 m/s² | random walk 3.0e-3 m/s³/√Hz | EuRoC ADIS16448 |
+| Gyroscope (50 Hz) | 0.0012 rad/s | random walk 1.94e-5 rad/s²/√Hz | EuRoC ADIS16448 |
+| GPS horizontal (5 Hz) | 2.5 m | — | consumer GNSS assumption |
+| GPS vertical (5 Hz) | 5.0 m | — | consumer GNSS assumption |
 
 ## Fault plan (ground truth)
 | ID | Fault | Segment | Start (s) | Duration (s) | Parameters |
