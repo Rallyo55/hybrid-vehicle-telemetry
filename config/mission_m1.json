@@ -1,0 +1,32 @@
+{
+  "mission_id": "M1",
+  "description": "Core mission: ground -> water -> air -> ground with 4 injected faults (docs/simulation_spec.md)",
+  "seed": 42,
+  "start_time_utc": "2026-01-15T10:00:00Z",
+  "vehicle": {
+    "battery_capacity_wh": 222,
+    "battery_cells": 6,
+    "cell_v_full": 4.2,
+    "cell_v_empty": 3.5,
+    "internal_resistance_ohm": 0.02,
+    "water_bob_amplitude_m": 0.1,
+    "water_bob_period_s": 3.0
+  },
+  "phases": [
+    {"name": "Start",        "mode": "ground",     "duration_s": 5,     "speed": [0, 3],    "bearing": [90, 90], "climb_m_s": 0,    "power_w": 40},
+    {"name": "S1 Ground",    "mode": "ground",     "duration_s": 166.7, "speed": [3, 3],    "bearing": [90, 90], "climb_m_s": 0,    "power_w": 150},
+    {"name": "T1 Ground->water", "mode": "transition", "duration_s": 10, "speed": [3, 1.5], "bearing": [90, 45], "climb_m_s": 0,    "power_w": 200},
+    {"name": "S2 Water",     "mode": "water",      "duration_s": 200,   "speed": [1.5, 1.5],"bearing": [45, 45], "climb_m_s": 0,    "power_w": 300},
+    {"name": "T2 Water->air","mode": "transition", "duration_s": 70,    "speed": [1.5, 0],  "bearing": [45, 0],  "climb_m_s": 1.1429, "power_w": 2000},
+    {"name": "S3 Air",       "mode": "air",        "duration_s": 83.3,  "speed": [12, 12],  "bearing": [0, 0],   "climb_m_s": 0,    "power_w": 1600},
+    {"name": "T3 Air->ground","mode": "transition","duration_s": 40,    "speed": [0, 0],    "bearing": [0, 270], "climb_m_s": -2.0, "power_w": 1200},
+    {"name": "S4 Ground",    "mode": "ground",     "duration_s": 66.7,  "speed": [3, 3],    "bearing": [270, 270], "climb_m_s": 0,  "power_w": 150},
+    {"name": "Stop",         "mode": "ground",     "duration_s": 5,     "speed": [3, 0],    "bearing": [270, 270], "climb_m_s": 0,  "power_w": 40}
+  ],
+  "faults": [
+    {"fault_id": "F1", "fault_type": "gps_dropout",      "sensor": "gps",     "t_start": 250, "t_end": 270, "parameters": "no fixes published"},
+    {"fault_id": "F2", "fault_type": "imu_bias_drift",   "sensor": "imu",     "t_start": 460, "t_end": 575, "parameters": "accel x bias +0.05 m/s^2 per min", "rate_per_min": 0.05},
+    {"fault_id": "F4", "fault_type": "battery_sag",      "sensor": "battery", "t_start": 385, "t_end": 415, "parameters": "extra -2.0 V", "volt_drop": 2.0},
+    {"fault_id": "F5", "fault_type": "slow_mode_switch", "sensor": "mode",    "t_start": 381.7, "t_end": 451.7, "parameters": "water->air takes 70 s instead of 35 s"}
+  ]
+}
